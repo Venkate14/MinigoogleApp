@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Google Search</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* Reset & base */
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #202124;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Mini Google Title */
+        .mini-google-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            user-select: none;
+            text-align: center;
+        }
+
+        .mini-google-subtitle {
+            font-size: 1.2rem;
+            color: #5f6368;
+            margin-bottom: 40px;
+            user-select: none;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        .wiki-search-header {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        /* Search box */
+        #searchInput {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 16px;
+            padding: 0 20px;
+            box-shadow: none;
+            transition: box-shadow 0.2s ease;
+            user-select: text;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(66, 133, 244, 0.6);
+            border-color: #4285f4;
+        }
+
+        /* Spinner */
+        #spinner {
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Search results */
+        .search-results {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .result-title {
+            color: #1a0dab;
+            font-size: 18px;
+            font-weight: normal;
+            text-decoration: none;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-url {
+            display: block;
+            color: #006621;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        .link-description {
+            color: #545454;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Cards container */
+        .cards-container {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            user-select: none;
+        }
+
+        /* Individual card */
+        .feature-card {
+            flex: 1 1 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            transition: box-shadow 0.3s ease;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a73e8;
+        }
+
+        .feature-description {
+            font-size: 1rem;
+            color: #444;
+        }
+
+        /* Mobile responsiveness */
+        @media screen and (max-width: 768px) {
+            .mini-google-title {
+                font-size: 2.2rem;
+            }
+
+            .mini-google-subtitle {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+
+            .wiki-search-header {
+                padding: 0 15px;
+            }
+
+            #searchInput {
+                height: 40px;
+                font-size: 14px;
+            }
+
+            .feature-card {
+                flex: 1 1 100%;
+                margin: 10px 15px;
+            }
+
+            .cards-container {
+                padding: 0 10px;
+                gap: 10px;
+            }
+
+            .search-results {
+                padding: 0 15px;
+            }
+
+            .result-title {
+                font-size: 16px;
+            }
+
+            .result-url {
+                font-size: 12px;
+            }
+
+            .link-description {
+                font-size: 13px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .mini-google-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card {
+                padding: 15px;
+            }
+
+            .feature-title {
+                font-size: 1.1rem;
+            }
+
+            .feature-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background: #202124;
+            color: #fff;
+        }
+
+        body.dark-mode .feature-card {
+            background-color: #292a2d;
+            border-color: #3c4043;
+        }
+
+        body.dark-mode .mini-google-subtitle {
+            color: #9aa0a6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="mini-google-title">
+            <span style="color:#4285F4">M</span>
+            <span style="color:#DB4437">i</span>
+            <span style="color:#F4B400">n</span>
+            <span style="color:#4285F4">i </span>
+            <span> </span>
+            <span style="color:#0F9D58">G</span>
+            <span style="color:#DB4437">o</span>
+            <span style="color:#F4B400">o</span>
+            <span style="color:#4285F4">g</span>
+            <span style="color:#0F9D58">l</span>
+            <span style="color:#DB4437">e</span>
+        </div>
+
+        <div class="mini-google-subtitle">
+            A simplified Google-like search experience designed to deliver fast, clean, and smart results.
+        </div>
+
+        <div class="wiki-search-header">
+            <input id="searchInput" type="search" placeholder="Search Mini Google or type a URL" autocomplete="off" aria-label="Search" />
+        </div>
+
+        <div id="spinner" class="spinner-border" role="status" aria-hidden="true">
+            <span class="sr-only">Loading...</span>
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+        <!-- Extended Feature Cards -->
+        <div class="cards-container">
+            <div class="feature-card">
+                <div class="feature-title">Fast Search</div>
+                <div class="feature-description">
+                    Lightning-fast search results powered by optimized API calls and smart caching.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-title">Clean UI</div>
+                <div class="feature-description">
+                    Minimalistic and intuitive design inspired by Google’s search interface for ease of use.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-title">Smart Results</div>
+                <div class="feature-description">
+                    Dynamic results providing relevant links, titles, and descriptions fetched live from APIs.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-title">Mobile Friendly</div>
+                <div class="feature-description">
+                    Fully responsive design ensuring usability on all devices including smartphones and tablets.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-title">Accessibility</div>
+                <div class="feature-description">
+                    Built with accessibility in mind, supporting keyboard navigation and screen readers.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-title">Open Source</div>
+                <div class="feature-description">
+                    Transparent and community-driven code available for contributions on GitHub.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
